@@ -40,8 +40,8 @@ class HouseTableBootstrapIntegrationTest {
     @Test
     void theConfiguredAllowListIsTheOnlyRouteToModeratorStanding() {
         assertThat(moderators.isModerator(google("moderator@example.com"))).isTrue();
-        assertThat(moderators.isModerator(google("yashparth.gupta@gmail.com"))).isFalse();
-        assertThat(moderators.isModerator(google("someone.else@gmail.com"))).isFalse();
+        assertThat(moderators.isModerator(google("unlisted@example.com"))).isFalse();
+        assertThat(moderators.isModerator(google("someone.else@example.com"))).isFalse();
         assertThat(moderators.isModerator(
                 new SessionUserPrincipal(UUID.randomUUID(), AuthProvider.DEV, "Alice", null))).isFalse();
     }

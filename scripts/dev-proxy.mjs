@@ -76,7 +76,10 @@ function tunnelEnvironment() {
     'PATH', 'Path', 'PATHEXT', 'SystemRoot', 'WINDIR', 'TEMP', 'TMP',
     'HTTP_PROXY', 'HTTPS_PROXY', 'NO_PROXY', 'http_proxy', 'https_proxy', 'no_proxy',
   ]
-  if (provider === 'ngrok') allowed.push('NGROK_AUTHTOKEN')
+  // ngrok reads its authtoken from %LOCALAPPDATA%\ngrok\ngrok.yml (or ~/.config/ngrok)
+  // on Windows, so the agent needs those path variables to find its own
+  // credential. They carry no application OAuth or database secrets.
+  if (provider === 'ngrok') allowed.push('NGROK_AUTHTOKEN', 'LOCALAPPDATA', 'APPDATA', 'USERPROFILE', 'HOME', 'XDG_CONFIG_HOME')
   return Object.fromEntries(allowed
     .filter(key => process.env[key] !== undefined)
     .map(key => [key, process.env[key]]))

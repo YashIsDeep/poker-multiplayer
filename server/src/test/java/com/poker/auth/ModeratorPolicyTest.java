@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
 class ModeratorPolicyTest {
-    private static final String ALLOWED = "yashparth.gupta@gmail.com";
+    private static final String ALLOWED = "moderator@example.com";
 
     @Test
     void absentAllowlistGrantsNoPrivileges() {
@@ -20,11 +20,11 @@ class ModeratorPolicyTest {
 
     @Test
     void grantsStandingOnlyToAnAllowListedEmailRegardlessOfCasingOrPadding() {
-        ModeratorPolicy policy = ModeratorPolicy.of(List.of("  YashParth.Gupta@Gmail.com "), false);
+        ModeratorPolicy policy = ModeratorPolicy.of(List.of("  Moderator@Example.com "), false);
 
         assertTrue(policy.isModerator(google(ALLOWED)));
-        assertTrue(policy.isModerator(google("  YASHPARTH.GUPTA@GMAIL.COM  ")));
-        assertFalse(policy.isModerator(google("someone.else@gmail.com")));
+        assertTrue(policy.isModerator(google("  MODERATOR@EXAMPLE.COM  ")));
+        assertFalse(policy.isModerator(google("someone.else@example.com")));
         assertFalse(policy.isModerator(google(null)));
     }
 
@@ -36,7 +36,7 @@ class ModeratorPolicyTest {
         assertFalse(ModeratorPolicy.of(List.of(ALLOWED), false).isModerator(dev));
         assertTrue(ModeratorPolicy.of(List.of(ALLOWED), true).isModerator(dev));
         // The opt-in covers dev logins only; a real provider still needs the email.
-        assertFalse(ModeratorPolicy.of(List.of(ALLOWED), true).isModerator(google("other@gmail.com")));
+        assertFalse(ModeratorPolicy.of(List.of(ALLOWED), true).isModerator(google("other@example.com")));
     }
 
     @Test

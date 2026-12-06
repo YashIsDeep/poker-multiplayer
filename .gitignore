@@ -9,3 +9,8 @@ data/
 *.log
 .DS_Store
 artifacts/security/
+
+# Local secrets
+.env
+.env.*
+!.env.example

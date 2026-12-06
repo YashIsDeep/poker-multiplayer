@@ -28,14 +28,14 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 class PublicTableModerationTest {
     private static final Clock CLOCK = Clock.fixed(
             Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC);
-    private static final String MODERATOR_EMAIL = "yashparth.gupta@gmail.com";
+    private static final String MODERATOR_EMAIL = "moderator@example.com";
 
     @Test
     void anOrdinaryPlayerCannotCreateAPublicTable() {
         RoomMessageController controller = controller();
 
         CommandAck ack = controller.create(
-                envelope(publicTable("Anyone's Table")), principal("someone.else@gmail.com"));
+                envelope(publicTable("Anyone's Table")), principal("someone.else@example.com"));
 
         assertThat(ack.ok()).isFalse();
         assertThat(ack.error()).isEqualTo(ErrorCode.NOT_A_MODERATOR);
@@ -46,7 +46,7 @@ class PublicTableModerationTest {
         RoomMessageController controller = controller();
 
         CommandAck ack = controller.create(
-                envelope(privateTable("Friends Only")), principal("someone.else@gmail.com"));
+                envelope(privateTable("Friends Only")), principal("someone.else@example.com"));
 
         assertThat(ack.ok()).isTrue();
         assertThat(ack.roomId()).isNotNull();

@@ -60,7 +60,7 @@ class DeploymentSecurityConfigurationTest {
             assertThat(context).hasNotFailed();
             assertThat(context.getBean(ModerationProperties.class).emails()).isEmpty();
             ModeratorPolicy policy = context.getBean(ModeratorPolicy.class);
-            assertThat(policy.isModerator(google("yashparth.gupta@gmail.com"))).isFalse();
+            assertThat(policy.isModerator(google("moderator@example.com"))).isFalse();
             assertThat(policy.isModerator(google("moderator@example.com"))).isFalse();
             assertThat(policy.isModerator(new SessionUserPrincipal(UUID.randomUUID(), AuthProvider.DEV,
                     "Guest", null))).isFalse();
